@@ -1,0 +1,161 @@
+{
+  "info": {
+    "name": "HostelEase API",
+    "description": "API requests for the HostelEase capstone. Set baseUrl to http://localhost:5000/api. For protected requests, paste the access token from Login into the token variable.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:5000/api" },
+    { "key": "token", "value": "" },
+    { "key": "refreshToken", "value": "" },
+    { "key": "studentId", "value": "REPLACE_WITH_STUDENT_ID" },
+    { "key": "roomId", "value": "REPLACE_WITH_ROOM_ID" },
+    { "key": "complaintId", "value": "REPLACE_WITH_COMPLAINT_ID" }
+  ],
+  "item": [
+    {
+      "name": "Register Student",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"New Student\",\n  \"email\": \"newstudent@example.com\",\n  \"password\": \"Student@123\"\n}"
+        },
+        "url": "{{baseUrl}}/auth/register"
+      }
+    },
+    {
+      "name": "Login Warden",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"warden@hostelease.demo\",\n  \"password\": \"Hostel@123\"\n}"
+        },
+        "url": "{{baseUrl}}/auth/login"
+      }
+    },
+    {
+      "name": "Refresh Access Token",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"refreshToken\": \"{{refreshToken}}\"\n}"
+        },
+        "url": "{{baseUrl}}/auth/refresh"
+      }
+    },
+    {
+      "name": "List Rooms",
+      "request": {
+        "method": "GET",
+        "auth": {
+          "type": "bearer",
+          "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }]
+        },
+        "url": "{{baseUrl}}/rooms"
+      }
+    },
+    {
+      "name": "List Students (warden)",
+      "request": {
+        "method": "GET",
+        "auth": {
+          "type": "bearer",
+          "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }]
+        },
+        "url": "{{baseUrl}}/rooms/students"
+      }
+    },
+    {
+      "name": "Create Room (warden)",
+      "request": {
+        "method": "POST",
+        "auth": {
+          "type": "bearer",
+          "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }]
+        },
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"block\": \"B\",\n  \"roomNumber\": \"201\",\n  \"capacity\": 2\n}"
+        },
+        "url": "{{baseUrl}}/rooms"
+      }
+    },
+    {
+      "name": "Assign Student to Room (warden)",
+      "request": {
+        "method": "POST",
+        "auth": {
+          "type": "bearer",
+          "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }]
+        },
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"studentId\": \"{{studentId}}\"\n}"
+        },
+        "url": "{{baseUrl}}/rooms/{{roomId}}/assign"
+      }
+    },
+    {
+      "name": "Dashboard Summary (warden)",
+      "request": {
+        "method": "GET",
+        "auth": {
+          "type": "bearer",
+          "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }]
+        },
+        "url": "{{baseUrl}}/dashboard"
+      }
+    },
+    {
+      "name": "List Complaints",
+      "request": {
+        "method": "GET",
+        "auth": {
+          "type": "bearer",
+          "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }]
+        },
+        "url": "{{baseUrl}}/complaints"
+      }
+    },
+    {
+      "name": "Create Complaint (student)",
+      "request": {
+        "method": "POST",
+        "auth": {
+          "type": "bearer",
+          "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }]
+        },
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"room\": \"{{roomId}}\",\n  \"category\": \"Plumbing\",\n  \"title\": \"Leaking tap\",\n  \"description\": \"Bathroom tap is leaking.\",\n  \"priority\": \"medium\"\n}"
+        },
+        "url": "{{baseUrl}}/complaints"
+      }
+    },
+    {
+      "name": "Update Complaint Status (warden)",
+      "request": {
+        "method": "PATCH",
+        "auth": {
+          "type": "bearer",
+          "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }]
+        },
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"in-progress\"\n}"
+        },
+        "url": "{{baseUrl}}/complaints/{{complaintId}}/status"
+      }
+    }
+  ]
+}

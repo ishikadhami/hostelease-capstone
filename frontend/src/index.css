@@ -1,0 +1,176 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap");
+
+:root {
+  font-family: "DM Sans", sans-serif;
+  color: #1d2b45;
+  background: #f4f7fc;
+  font-synthesis: none;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background: #f4f7fc;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+main {
+  width: min(100% - 32px, 1050px);
+  margin: 38px auto;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px 24px;
+  margin-bottom: 22px;
+  background: #fff;
+  border: 1px solid #e5eaf2;
+  border-radius: 14px;
+  box-shadow: 0 8px 28px #24395c0a;
+}
+
+header h1,
+h1,
+h2,
+h3 {
+  font-family: "Manrope", sans-serif;
+}
+
+h1 {
+  margin: 0 0 8px;
+  font-size: clamp(24px, 4vw, 34px);
+}
+
+header p {
+  margin: 0;
+  color: #78869c;
+}
+
+section,
+article {
+  padding: 20px 22px;
+  margin: 16px 0;
+  background: #fff;
+  border: 1px solid #e5eaf2;
+  border-radius: 12px;
+  box-shadow: 0 6px 20px #24395c08;
+}
+
+section h2 {
+  margin: 0 0 14px;
+  font-size: 19px;
+}
+
+article h3 {
+  margin: 0 0 8px;
+  font-size: 16px;
+}
+
+article p,
+section p {
+  color: #66758d;
+  line-height: 1.55;
+}
+
+form {
+  display: grid;
+  gap: 14px;
+  max-width: 620px;
+}
+
+label {
+  display: grid;
+  gap: 7px;
+  color: #53637b;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 11px 12px;
+  color: #263750;
+  background: #fff;
+  border: 1px solid #dce3ed;
+  border-radius: 8px;
+  outline: none;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: #4d78e5;
+  box-shadow: 0 0 0 3px #4d78e51a;
+}
+
+textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+
+button {
+  width: fit-content;
+  padding: 10px 16px;
+  color: white;
+  font-weight: 700;
+  background: #3569e8;
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #2858cf;
+}
+
+button:focus-visible {
+  outline: 3px solid #a9beff;
+  outline-offset: 2px;
+}
+
+header button {
+  background: #eef3ff;
+  color: #315dc4;
+}
+
+header button:hover {
+  background: #dfe9ff;
+}
+
+main > p {
+  color: #66758d;
+}
+
+@media (max-width: 640px) {
+  main {
+    width: min(100% - 20px, 1050px);
+    margin: 18px auto;
+  }
+
+  header {
+    align-items: flex-start;
+    flex-direction: column;
+    padding: 18px;
+  }
+
+  section,
+  article {
+    padding: 17px;
+  }
+}
