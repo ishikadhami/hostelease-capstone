@@ -13,8 +13,8 @@ function RoomAllocation() {
         const headers = { Authorization: `Bearer ${token}` };
 
         const [roomResponse, studentResponse] = await Promise.all([
-          fetch("http://localhost:5000/api/rooms", { headers }),
-          fetch("http://localhost:5000/api/rooms/students", { headers })
+          fetch("https://hostelease-capstone.onrender.com/api/rooms", { headers }),
+          fetch("https://hostelease-capstone.onrender.com/api/rooms/students", { headers })
         ]);
 
         const roomData = await roomResponse.json();
@@ -42,7 +42,7 @@ function RoomAllocation() {
 
     try {
       const response = await fetch(
-        `http://localhost:5000/api/rooms/${form.room.value}/assign`,
+        `https://hostelease-capstone.onrender.com/api/rooms/${form.room.value}/assign`,
         {
           method: "POST",
           headers: {

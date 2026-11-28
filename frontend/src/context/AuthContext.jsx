@@ -1,7 +1,7 @@
 import { createContext, useContext, useState } from "react";
 
 const AuthContext = createContext(null);
-const API_URL = "http://localhost:5000/api";
+const API_URL = "https://hostelease-capstone.onrender.com/api";
 
 export function AuthProvider({ children }) {
   const [token, setToken] = useState(localStorage.getItem("token"));

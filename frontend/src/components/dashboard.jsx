@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { useAuth } from "../context/AuthContext";
 import RoomAllocation from "./roomallocation.jsx";
 
-const API_URL = "http://localhost:5000/api";
+const API_URL = "https://hostelease-capstone.onrender.com/api";
 
 function Dashboard() {
   const { token, user, logout } = useAuth();
